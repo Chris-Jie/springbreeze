@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0c1824;
+  --foreground: #e8f4ff;
+  --ethereal-gold: #ffe8c0;
+  --ethereal-cyan: #a8d8f0;
+  --ethereal-mist: #c8e8f8;
+  --ethereal-rose: #f0c8d8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-noto-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-noto-serif), "Noto Serif SC", serif;
+}
+
+.ethereal-bg {
+  background: radial-gradient(
+      ellipse 70% 50% at 50% 30%,
+      rgba(168, 216, 240, 0.08) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 80% 70%,
+      rgba(216, 200, 240, 0.06) 0%,
+      transparent 50%
+    ),
+    linear-gradient(180deg, #0c1824 0%, #142838 50%, #0c1824 100%);
+}
+
+.text-ethereal-gradient {
+  background: linear-gradient(
+    135deg,
+    #e8f4ff 0%,
+    #ffe8c0 40%,
+    #c8e8f8 70%,
+    #f0e8ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-ethereal-gold {
+  color: #ffe8c0;
+  text-shadow: 0 0 30px rgba(255, 232, 192, 0.5), 0 0 60px rgba(255, 200, 120, 0.2);
+}
+
+.text-ethereal-rose {
+  color: #f0d0e0;
+  text-shadow: 0 0 30px rgba(240, 200, 220, 0.5), 0 0 60px rgba(200, 160, 180, 0.2);
+}
+
+.ethereal-card {
+  padding: 1.75rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(200, 232, 248, 0.12);
+  background: rgba(12, 24, 36, 0.45);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 40px rgba(168, 216, 240, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.ethereal-btn-primary {
+  position: relative;
+  overflow: hidden;
+  padding: 0.9rem 2.5rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: #0c1824;
+  cursor: pointer;
+  background: linear-gradient(135deg, #c8e8f8, #ffe8c0, #d8c8f0);
+  box-shadow: 0 0 24px rgba(200, 232, 248, 0.25), 0 0 48px rgba(255, 232, 192, 0.15);
+}
+
+.ethereal-btn-ghost {
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: #c8e8f8;
+  cursor: pointer;
+  border: 1px solid rgba(200, 232, 248, 0.25);
+  background: rgba(12, 24, 36, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.ethereal-btn-ghost:hover {
+  border-color: rgba(255, 232, 192, 0.4);
+  color: #ffe8c0;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(200, 232, 248, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(255, 232, 192, 0.5));
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
 }
